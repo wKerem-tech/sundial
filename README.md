@@ -4,6 +4,8 @@
 
 One small line that tells you the day, the time and how long until you can sleep.
 
+![Screenshot](docs/screenshot.png)
+
 ## What it does
 
 - Day number and time of day, next to the game's own clock.
