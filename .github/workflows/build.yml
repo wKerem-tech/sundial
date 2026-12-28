@@ -1,0 +1,57 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          # Gradle runs on 25, the game on 21 like it does for players
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build and unit tests
+        run: ./gradlew build --stacktrace
+      - name: Play test in the real game
+        env:
+          ALSOFT_DRIVERS: "null"
+          # The software renderer would otherwise take every core
+          LP_NUM_THREADS: 2
+        # The runner sometimes stalls before the world is open. Only that is tried again, never a failed check.
+        run: |
+          for try in 1 2 3; do
+            if xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest; then exit 0; fi
+            grep -q "Timeout loading world" build/run/clientGameTest/logs/latest.log || exit 1
+            echo "::notice::World did not open in time (try $try)"
+          done
+          exit 1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: jars
+          path: build/libs/
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playtest
+          path: |
+            build/run/clientGameTest/screenshots/
+            build/run/clientGameTest/logs/latest.log
+            build/run/clientGameTest/crash-reports/
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f build/libs/*-sources.jar
+          gh release create "$GITHUB_REF_NAME" build/libs/*.jar --title "Sundial ${GITHUB_REF_NAME#v}" --generate-notes

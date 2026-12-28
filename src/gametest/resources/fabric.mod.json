@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "sundial-test",
+  "version": "1.0.0",
+  "name": "Sundial play test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.wkeremtech.sundial.test.PlayTest"
+    ]
+  },
+  "depends": {
+    "sundial": "*"
+  }
+}

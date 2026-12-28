@@ -1,0 +1,10 @@
+{
+  "key.category.sundial.main": "Sundial",
+  "key.sundial.toggle": "Show or hide",
+  "sundial.day": "Day %s",
+  "sundial.bed": "bed in %s",
+  "sundial.dawn": "morning in %s",
+  "sundial.storm": "storm: you can sleep",
+  "sundial.bedtime": "You can sleep now",
+  "sundial.moon": "full moon"
+}

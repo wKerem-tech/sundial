@@ -1,0 +1,10 @@
+{
+  "key.category.sundial.main": "Güneş Saati",
+  "key.sundial.toggle": "Göster veya gizle",
+  "sundial.day": "%s. gün",
+  "sundial.bed": "yatmaya %s",
+  "sundial.dawn": "sabaha %s",
+  "sundial.storm": "fırtına: uyuyabilirsin",
+  "sundial.bedtime": "Artık uyuyabilirsin",
+  "sundial.moon": "dolunay"
+}

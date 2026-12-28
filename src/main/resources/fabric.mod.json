@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "sundial",
+  "version": "${version}",
+  "name": "Sundial",
+  "description": "One small line that tells you the day, the time and how long until you can sleep.",
+  "authors": [
+    "wKerem-tech"
+  ],
+  "contact": {
+    "homepage": "https://github.com/wKerem-tech/sundial",
+    "sources": "https://github.com/wKerem-tech/sundial",
+    "issues": "https://github.com/wKerem-tech/sundial/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/sundial/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.wkeremtech.sundial.Sundial"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
